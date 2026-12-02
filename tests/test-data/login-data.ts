@@ -16,5 +16,6 @@ validationMessages: {
   withInvaliEmail:"Invalid User / Invalid Client",
   withValidEmail:"Password has been reset, email sent",
   withoutEmail:"Please enter emailid / username",
+  withInvalidOtp:"Entered OTP is invalid, please enter valid OTP again to login"
 },
 };

@@ -22,6 +22,7 @@ interface MyFixtures {
   util:Utilities;
   player:Players;
   profile:Profile;
+ 
 }
 
 // Extend Playwright test
@@ -51,8 +52,8 @@ export const test = base.extend<MyFixtures>({
   },
 
   //DashboardPage fixture
-  dashboard: async ({ page }, use) => {
-    const dashboard = new Dashboard(page);
+  dashboard: async ({ page, loginPage }, use) => {
+    const dashboard = new Dashboard(page, loginPage);
     await use(dashboard);
   },
   //Add-CampaignPage fixture

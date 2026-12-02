@@ -1,7 +1,7 @@
 
 import { assert } from "node:console";
 import{test} from '../../fixtures/test-fixtures'
-import { dashboardData } from "../../test-data/deshboard-data";
+import { testData } from "../../test-data/deshboard-data";
 
 test.describe("Verify The Dashboard Functionality", () => {
 
@@ -13,7 +13,7 @@ test.describe("Verify The Dashboard Functionality", () => {
     await loginPage.loginWeb();
 
     // Verify Dashboard Is Loaded
-    await dashboard.dashboardTitle.waitFor({
+    await dashboard.Title.waitFor({
       state: "visible",
       timeout: 15000,
     });
@@ -26,24 +26,22 @@ test.describe("Verify The Dashboard Functionality", () => {
   // Verify Dashboard Page Title
   test("Verify the Dashboard Page Title", async ({ dashboard, util }) => {
     await util.assert.toHaveText(
-      dashboard.dashboardTitle,
-      dashboardData.title
+      dashboard.Title,
+      testData.Dashboard.title
     );
   });
 
   // Verify Cloud ID
   test("Verify The Cloud ID On The Dashboard", async ({ dashboard, util }) => {
     await util.assert.toHaveText(
-      dashboard.getCloudIDText(dashboardData.CloudID),
-      `Cloud ID : ${dashboardData.CloudID}`
+      dashboard.CloudID,testData.Dashboard.CloudID
     );
   });
 
   // Verify Client Name
   test("Verify the Client Name on the Dashboard Page", async ({ dashboard, util }) => {
     await util.assert.toHaveText(
-      dashboard.getDashboardClientName(dashboardData.clientName),
-      `Hi, ${dashboardData.clientName}.`
+      dashboard.ClientName,testData.Dashboard.clientName
     );
   });
 
@@ -55,7 +53,7 @@ test.describe("Verify The Dashboard Functionality", () => {
   test("Verify the Location Text", async ({ dashboard, util }) => {
     await util.assert.toHaveText(
       dashboard.locationsText,
-      dashboardData.locationText
+      testData.Location.text
     );
   });
 
@@ -146,175 +144,175 @@ test("Verify The Dashboard Map",async({dashboard,util})=>{
   // Verify Calendar Icon Visibility
   test("Verify Calendar Icon Visibility", async ({ dashboard, util }) => {
     await util.assert.toBeVisible(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
   });
 
   // Verify Calendar Opens
   test("Verify Calendar Opens", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
   });
 
   // Verify Calendar Overlay
   test("Verify Calendar Overlay", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.calendarOverlay
+      dashboard.calendar.overlay
     );
   });
 
   // Verify Next Month Button
   test("Verify Next Month Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.nextMonthButton
+      dashboard.calendar.nextMonthButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.nextMonthButton
+      dashboard.calendar.nextMonthButton
     );
   });
 
   // Verify Previous Month Button
   test("Verify Previous Month Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.previousMonthButton
+      dashboard.calendar.previousMonthButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.previousMonthButton
+      dashboard.calendar.previousMonthButton
     );
   });
 
   // Verify Calendar Date Time Icon
   test("Verify Calendar Date Time Icon", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.calendarDateTimeIcon
+      dashboard.calendar.DateTimeIcon
     );
   });
 
   // Verify Minus Hour Button
   test("Verify Minus Hour Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.minusHourButton
+      dashboard.calendar.minusHourButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.minusHourButton
+      dashboard.calendar.minusHourButton
     );
   });
 
   // Verify Minus Minute Button
   test("Verify Minus Minute Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.minusMinuteButton
+      dashboard.calendar.minusMinuteButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.minusMinuteButton
+      dashboard.calendar.minusMinuteButton
     );
   });
 
   // Verify Add Hour Button
   test("Verify The Add Hour Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.addHourButton
+      dashboard.calendar.addHourButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.addHourButton
+      dashboard.calendar.addHourButton
     );
   });
 
   // Verify Add Minute Button
   test("Verify Add Minute Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.addMinuteButton
+      dashboard.calendar.addMinuteButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.addMinuteButton
+      dashboard.calendar.addMinuteButton
     );
   });
 
   // Verify Set Button
   test("Verify Set Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.setButton
+      dashboard.calendar.setButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.setButton
+      dashboard.calendar.setButton
     );
   });
 
   // Verify Cancel Button
   test("Verify Cancel Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.cancelButton
+      dashboard.calendar.cancelButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.cancelButton
+      dashboard.calendar.cancelButton
     );
   });
 
   // Verify Date And Time Clear Button
   test("Verify The Date And Time Clear Button", async ({ dashboard, util }) => {
     await util.action.clickElement(
-      dashboard.calander.calendarIcon
+      dashboard.calendar.icon
     );
 
     await util.action.clickElement(
-      dashboard.calander.setButton
+      dashboard.calendar.setButton
     );
 
     await util.assert.toBeVisible(
-      dashboard.calander.clearButton
+      dashboard.calendar.clearButton
     );
 
     await util.action.clickElement(
-      dashboard.calander.clearButton
+      dashboard.calendar.clearButton
     );
   });
 

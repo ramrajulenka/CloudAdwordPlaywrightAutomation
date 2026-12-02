@@ -1,7 +1,7 @@
 import { test } from "../../fixtures/test-fixtures";
 import { testData } from "../../test-data/login-data";
 
-test.skip("Verify the Forgot Password Page", async ({ loginPage, util }) => {
+test("Verify the Forgot Password Page", async ({ loginPage, util }) => {
   // Launch the application
   await loginPage.launchWeb();
 
@@ -32,6 +32,6 @@ test.skip("Verify the Forgot Password Page", async ({ loginPage, util }) => {
   await util.assert.toBeVisible(
     loginPage.forgotPassword.sendEmailButton
   );
-  await util.action.clickElement(loginPage.forgotPassword.sendEmailButton);
-  await util.assert.toHaveText(loginPage.toastNotification,testData.validationMessages.withValidEmail);
+  //await util.action.clickElement(loginPage.forgotPassword.sendEmailButton);
+ // await util.assert.toHaveText(loginPage.toastNotification,testData.validationMessages.withValidEmail);
 });

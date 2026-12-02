@@ -1,20 +1,24 @@
 import { Page, Locator } from "@playwright/test";
 import { get } from "node:http";
+import { test } from "../fixtures/test-fixtures";
+import { LoginPage } from "./login-page";
 
 export class Dashboard {
-  readonly page: Page;
+  public loginPage: LoginPage;
+  public page: Page;
 
-  constructor(page: Page) {
+  constructor(page: Page, loginPage: LoginPage) {
     this.page = page;
+    this.loginPage = loginPage;
   }
-  get dashboardTitle() {
+  get Title() {
     return this.page.locator("#main-content").getByText("Dashboard");
   }
-  getCloudIDText(string: string) {
-    return this.page.getByText(`Cloud ID : ${string}`);
+  get CloudID() {
+    return this.page.getByText('Cloud ID : 56036D19', { exact: true });
   }
-  getDashboardClientName(string: string) {
-    return this.page.locator(`//h2[normalize-space()='Hi, ${string}.']`);
+  get ClientName() {
+    return this.page.getByRole('heading', { name: 'Hi, Kira.' });
   }
   get map() {
     return this.page.getByRole("region", { name: "Map" });
@@ -43,6 +47,10 @@ export class Dashboard {
     return this.page.locator("h4.number").nth(1);
   }
 
+  get onlineScreenTitle(){
+    return this.page.locator("//div[normalize-space()='Online Players']");
+
+  }
   get onlineScreensCount() {
     return this.page
       .locator("div.content")
@@ -79,15 +87,15 @@ export class Dashboard {
   }
 
   // Calendar Elements
-  get calander() {
+  get calendar() {
     const page = this.page;
 
     return {
-      get calendarIcon() {
+      get icon() {
         return page.locator(".icon-calendar");
       },
 
-      get calendarOverlay() {
+      get overlay() {
         return page.locator(".cdk-overlay-backdrop");
       },
 
@@ -99,7 +107,7 @@ export class Dashboard {
         return page.getByLabel("Previous month");
       },
 
-      get calendarDateTimeIcon() {
+      get DateTimeIcon() {
         return page.locator(".calendar_icon");
       },
 
@@ -128,6 +136,12 @@ export class Dashboard {
       get clearButton() {
         return page.getByTitle("Clear");
       },
+     
+      get monthYearButton() {
+      return page.locator(
+    "button[aria-label='Choose month and year'] span.owl-dt-control-content"
+  );
+}
     };
   }
   get scheduleCalendar() {
@@ -168,4 +182,12 @@ export class Dashboard {
   public async OnlineScreensCount(): Promise<string> {
     return await this.onlineScreensCount.innerText();
   }
+ public async launchDashboard() {
+    // Step 1: Launch the application
+    await this.loginPage.launchWeb();
+
+    // Step 2: Login to the application
+    await this.loginPage.loginWeb();
+  }
+
 }

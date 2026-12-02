@@ -88,5 +88,20 @@ async getSelectedOptionText(locator: Locator): Promise<string> {
   async selectDropdownOption(locator: Locator, value: string) {
     await locator.selectOption(value);
 }
+// Navigate to the previous page
+  async goBack() {
+    await this.page.goBack();
+  }
+
+  // Navigate to the next page
+  async goForward() {
+    await this.page.goForward();
+  }
+
+  // Pause execution
+  async pause(milliseconds: number) {
+    await this.page.waitForTimeout(milliseconds);
+  }
+
 
 }

@@ -34,4 +34,7 @@ export class Data {
   randomInvalidPassword(): string {
     return `Test${Math.random().toString(36).slice(2, 8)}${Math.floor(1000 + Math.random() * 9000)}`;
   }
+  randomInvalidOtp(): string {
+    return Math.floor(100000 + Math.random() * 900000).toString();
+}
 }
